@@ -25,7 +25,13 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
-    pass
+    tong_tien = 0
+    for m in mon:
+        if m["ma"] in gio_hang:
+            so_luong = gio_hang[m["ma"]]
+            thanh_tien = m["gia"] * so_luong
+            tong_tien += thanh_tien
+    return tong_tien  # giỏ trống thì trả về 0
 
 
 def thanh_toan(tien_khach_dua):
