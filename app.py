@@ -36,7 +36,16 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if len(gio_hang) == 0:  # giỏ trống
+        return -1
+    tong_tien = 0
+    for m in mon:
+        if m["ma"] in gio_hang:
+            tong_tien += m["gia"] * gio_hang[m["ma"]]
+    phai_tra = tong_tien + PHI_DONG_GOI
+    if tien_khach_dua < phai_tra:  # không đủ tiền, giữ nguyên giỏ và số còn lại
+        return -1
+    return tien_khach_dua - phai_tra  # tiền thừa
 
 
 if __name__ == "__main__":
