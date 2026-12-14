@@ -10,7 +10,15 @@ gio_hang = {}  # mã món -> số lượng trong giỏ
 
 
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    mon_tim_thay = None
+    for m in mon:
+        if m["ma"] == ma_mon:
+            mon_tim_thay = m
+            break
+    if mon_tim_thay is None:  # món không tồn tại
+        return False
+    gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong  # đã có thì cộng thêm
+    return True
 
 
 def xem_gio_hang():
