@@ -17,7 +17,10 @@ def them_vao_gio(ma_mon, so_luong):
             break
     if mon_tim_thay is None:  # món không tồn tại
         return False
-    gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong  # đã có thì cộng thêm
+    so_luong_moi = gio_hang.get(ma_mon, 0) + so_luong
+    if so_luong_moi > mon_tim_thay["con_lai"]:  # vượt quá số còn lại
+        return False
+    gio_hang[ma_mon] = so_luong_moi  # đã có thì cộng thêm
     return True
 
 
