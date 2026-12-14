@@ -30,6 +30,7 @@ def xem_gio_hang():
         if m["ma"] in gio_hang:
             so_luong = gio_hang[m["ma"]]
             thanh_tien = m["gia"] * so_luong
+            print(m["ten"], "- So luong:", so_luong, "- Thanh tien:", thanh_tien)
             tong_tien += thanh_tien
     return tong_tien  # giỏ trống thì trả về 0
 
